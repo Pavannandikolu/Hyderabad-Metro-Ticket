@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Hyderabad Metro Ticket</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+    <div class="ticket" id="ticket">
+        <h2>Hyderabad Metro Ticket</h2>
+
+        <p><b>From:</b> <span id="from"></span></p>
+        <p><b>To:</b> <span id="to"></span></p>
+        <p><b>Fare:</b> ₹<span id="fare"></span></p>
+        <p class="scan-text">Scan at Entry Gate</p>
+
+
+        <!-- QR Code -->
+        <div class="qr-container">
+            <div id="qrcode"></div>
+        </div>
+
+
+        <!-- Print Button -->
+        <button onclick="printTicket()">Print Ticket</button>
+    </div>
+
+    <script>
+        const from = localStorage.getItem("from");
+        const to = localStorage.getItem("to");
+        const fare = localStorage.getItem("fare");
+
+        document.getElementById("from").innerText = from;
+        document.getElementById("to").innerText = to;
+        document.getElementById("fare").innerText = fare;
+
+        /* Generate QR Code */
+        new QRCode(document.getElementById("qrcode"), {
+            text: `Hyderabad Metro Ticket\nFrom: ${from}\nTo: ${to}\nFare: ₹${fare}`,
+            width: 120,
+            height: 120
+        });
+
+        /* Print ticket */
+        function printTicket() {
+            window.print();
+        }
+    </script>
+
+</body>
+
+</html>

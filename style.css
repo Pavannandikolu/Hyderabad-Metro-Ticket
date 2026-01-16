@@ -1,0 +1,202 @@
+/* Reset defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page background */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f2f4f7;
+}
+
+/* Header */
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #003366, #0055a5);
+    color: white;
+    padding: 12px 20px;
+}
+
+/* Header title */
+.header h1 {
+    font-size: 28px;
+    text-align: center;
+    flex: 1;
+}
+
+/* Header images */
+.header-image {
+    max-width: 80px;   /* Controls size */
+    width: 100%;
+    height: auto;
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .header-image {
+        max-width: 50px;
+    }
+}
+
+
+/* Main form container */
+.form {
+    width: 42%;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Labels */
+.form label {
+    display: block;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+/* Dropdowns */
+.form select {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    background: #fafafa;
+}
+
+.form select:focus {
+    border-color: #0055a5;
+    background: #ffffff;
+}
+
+/* Button */
+.form button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background: #003366;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.form button:hover {
+    background: #0055a5;
+}
+
+/* Error / info message */
+#msg {
+    margin-top: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Ticket page */
+.ticket {
+    width: 40%;
+    background: white;
+    margin: 70px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.ticket h2 {
+    color: #003366;
+    margin-bottom: 20px;
+}
+
+.ticket p {
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+
+    .form,
+    .ticket {
+        width: 90%;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .header-image {
+        width: 60px;
+        top: 15px;
+    }
+}
+/* QR code */
+#qrcode {
+    margin: 20px auto;
+}
+
+/* Print button */
+.ticket button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #003366;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.ticket button:hover {
+    background: #0055a5;
+}
+
+/* Print styling */
+@media print {
+    body {
+        background: white;
+    }
+
+    button {
+        display: none;
+    }
+
+    .ticket {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+}
+
+/* QR Code alignment */
+.scan-text {
+    font-size: 14px;
+    color: #555;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.qr-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+#qrcode img {
+    margin: auto;
+}
